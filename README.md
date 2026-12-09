@@ -39,3 +39,8 @@ npx wrangler pages deploy . --project-name device-test
 ## 说明
 
 所有检测都在本地完成，音频和画面不会被上传。
+
+## 更多工具
+
+- [PDF 工具箱](https://pdftoolbox.dpdns.org/)
+- [换算小工具](https://quickconvert.dpdns.org/)
