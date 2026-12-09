@@ -4,6 +4,8 @@
 
 纯静态页面，零构建、零依赖，可以直接部署到 Cloudflare Pages。
 
+在线地址：<https://devicecheck.dpdns.org>
+
 ## 功能
 
 - **键盘**：实时显示 `key` / `code` / `keyCode`、修饰键状态、78 键可视化布局、已测按键计数、事件记录。
