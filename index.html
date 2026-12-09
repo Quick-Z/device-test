@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>设备测试 · 键盘 / 鼠标 / 麦克风 / 摄像头 / 扬声器</title>
+<meta name="description" content="在浏览器里检测键盘按键、鼠标按键与滚轮、麦克风音量、摄像头画面和扬声器声道。不需要安装任何软件。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230e9f8a'/%3E%3Ctext x='50' y='68' font-size='46' text-anchor='middle' fill='white' font-family='sans-serif'%3E%E2%8C%A8%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">⌨</span>
+      <div>
+        <h1>设备测试</h1>
+        <p class="tagline">键盘 · 鼠标 · 麦克风 · 摄像头 · 扬声器，打开网页就能测</p>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="设备类型">
+    <button role="tab" id="tab-keyboard" aria-controls="panel-keyboard" aria-selected="true" data-tab="keyboard">键盘</button>
+    <button role="tab" id="tab-mouse" aria-controls="panel-mouse" aria-selected="false" data-tab="mouse">鼠标</button>
+    <button role="tab" id="tab-mic" aria-controls="panel-mic" aria-selected="false" data-tab="mic">麦克风</button>
+    <button role="tab" id="tab-camera" aria-controls="panel-camera" aria-selected="false" data-tab="camera">摄像头</button>
+    <button role="tab" id="tab-speaker" aria-controls="panel-speaker" aria-selected="false" data-tab="speaker">扬声器</button>
+  </nav>
+
+  <main>
+
+    <!-- ============ 键盘 ============ -->
+    <section class="panel" id="panel-keyboard" role="tabpanel" aria-labelledby="tab-keyboard">
+      <div class="card">
+        <div class="status-grid">
+          <div class="status-item">
+            <span class="status-label">按键</span>
+            <strong class="key-big" id="key-key">—</strong>
+          </div>
+          <div class="status-item">
+            <span class="status-label">code</span>
+            <code id="key-code">—</code>
+          </div>
+          <div class="status-item">
+            <span class="status-label">keyCode</span>
+            <code id="key-keycode">—</code>
+          </div>
+          <div class="status-item">
+            <span class="status-label">位置</span>
+            <code id="key-location">—</code>
+          </div>
+        </div>
+        <div class="mods" id="key-mods" aria-label="修饰键状态">
+          <span class="mod" data-mod="shift">Shift</span>
+          <span class="mod" data-mod="control">Ctrl</span>
+          <span class="mod" data-mod="alt">Alt</span>
+          <span class="mod" data-mod="meta">⌘ / Win</span>
+          <span class="mod" data-mod="caps">CapsLock</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>键盘布局</h2>
+          <span class="badge" id="key-progress">0 / 0</span>
+        </div>
+        <div class="keyboard" id="keyboard" aria-label="虚拟键盘"></div>
+        <p class="hint">按下的键会高亮。这里只按物理位置识别，换键盘布局也不影响判断。小键盘区的按键仍会显示在上方状态里。</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>事件记录</h2>
+          <button type="button" class="ghost small" id="key-reset">重置</button>
+        </div>
+        <ul class="log" id="key-log" aria-live="polite"></ul>
+      </div>
+    </section>
+
+    <!-- ============ 鼠标 ============ -->
+    <section class="panel" id="panel-mouse" role="tabpanel" aria-labelledby="tab-mouse" hidden>
+      <div class="card">
+        <div class="card-head">
+          <h2>测试区域</h2>
+          <button type="button" class="ghost small" id="mouse-reset">重置统计</button>
+        </div>
+        <canvas id="mouse-pad" class="mouse-pad" aria-label="鼠标测试画板"></canvas>
+        <p class="hint">按住左键拖动可以画线，用来检查指针是否跟手、有没有断触。右键和中键会记录但不会弹出菜单。</p>
+      </div>
+
+      <div class="card">
+        <div class="status-grid">
+          <div class="status-item">
+            <span class="status-label">坐标</span>
+            <code id="mouse-pos">—</code>
+          </div>
+          <div class="status-item">
+            <span class="status-label">位移</span>
+            <code id="mouse-move">—</code>
+          </div>
+          <div class="status-item">
+            <span class="status-label">按键</span>
+            <code id="mouse-button">—</code>
+          </div>
+          <div class="status-item">
+            <span class="status-label">按位</span>
+            <code id="mouse-mask">0</code>
+          </div>
+          <div class="status-item">
+            <span class="status-label">滚轮</span>
+            <code id="mouse-wheel">—</code>
+          </div>
+          <div class="status-item">
+            <span class="status-label">移动频率</span>
+            <code id="mouse-rate">0 /s</code>
+          </div>
+        </div>
+        <div class="click-counts" id="mouse-counts"></div>
+      </div>
+    </section>
+
+    <!-- ============ 麦克风 ============ -->
+    <section class="panel" id="panel-mic" role="tabpanel" aria-labelledby="tab-mic" hidden>
+      <div class="card">
+        <div class="card-head">
+          <h2>麦克风</h2>
+          <span class="badge" id="mic-status">未启动</span>
+        </div>
+        <div class="field-row">
+          <select id="mic-select" aria-label="选择麦克风">
+            <option value="">默认设备</option>
+          </select>
+          <button type="button" class="btn" id="mic-start">开始测试</button>
+          <button type="button" class="ghost" id="mic-stop" disabled>停止</button>
+        </div>
+
+        <div class="meter-wrap" aria-hidden="true">
+          <div class="meter">
+            <div class="meter-fill" id="mic-level"></div>
+            <div class="meter-peak" id="mic-peak"></div>
+          </div>
+          <div class="meter-scale"><span>-60 dB</span><span>-30</span><span>-12</span><span>0</span></div>
+        </div>
+        <div class="meter-readout">
+          <span>当前 <strong id="mic-db">—</strong></span>
+          <span>峰值 <strong id="mic-peak-db">—</strong></span>
+        </div>
+
+        <div class="field-row spaced">
+          <button type="button" class="btn" id="mic-record" disabled>录音并回放</button>
+          <span class="hint" id="mic-rec-time"></span>
+        </div>
+        <div id="mic-playback" class="playback" hidden>
+          <audio id="mic-audio" controls></audio>
+          <a class="btn" id="mic-download" download="录音.webm">下载录音</a>
+        </div>
+
+        <p class="hint">需要 HTTPS 或 localhost 才能访问麦克风。录音只存在当前页面里，刷新就没了。</p>
+        <p class="error" id="mic-error" role="alert" hidden></p>
+      </div>
+    </section>
+
+    <!-- ============ 摄像头 ============ -->
+    <section class="panel" id="panel-camera" role="tabpanel" aria-labelledby="tab-camera" hidden>
+      <div class="card">
+        <div class="card-head">
+          <h2>摄像头</h2>
+          <span class="badge" id="camera-status">未启动</span>
+        </div>
+        <div class="field-row">
+          <select id="camera-select" aria-label="选择摄像头">
+            <option value="">默认设备</option>
+          </select>
+          <button type="button" class="btn" id="camera-start">开始测试</button>
+          <button type="button" class="ghost" id="camera-stop" disabled>停止</button>
+        </div>
+
+        <div class="camera-stage" id="camera-stage">
+          <video id="camera-video" playsinline muted autoplay></video>
+          <div class="camera-empty" id="camera-empty">摄像头未开启</div>
+          <div class="camera-overlay">
+            <span id="camera-res">—</span>
+            <span id="camera-fps">— fps</span>
+          </div>
+        </div>
+
+        <div class="field-row spaced">
+          <label class="check"><input type="checkbox" id="camera-mirror" checked> 镜像画面</label>
+          <button type="button" class="btn" id="camera-snap" disabled>拍一张</button>
+        </div>
+
+        <div id="camera-shot" class="playback" hidden>
+          <img id="camera-img" alt="摄像头截图预览">
+          <a class="btn" id="camera-download" download="照片.png">下载截图</a>
+        </div>
+
+        <p class="hint">需要 HTTPS 或 localhost。离开这个标签页会自动关闭摄像头。</p>
+        <p class="error" id="camera-error" role="alert" hidden></p>
+      </div>
+    </section>
+
+    <!-- ============ 扬声器 ============ -->
+    <section class="panel" id="panel-speaker" role="tabpanel" aria-labelledby="tab-speaker" hidden>
+      <div class="card">
+        <h2>声道与频率</h2>
+        <p class="hint">戴耳机测试左右声道最准。所有声音由浏览器实时合成，不需要音频文件。</p>
+        <div class="tone-grid">
+          <button type="button" class="tone" data-tone="left">左声道<small>440 Hz</small></button>
+          <button type="button" class="tone" data-tone="right">右声道<small>440 Hz</small></button>
+          <button type="button" class="tone" data-tone="stereo">双声道<small>440 Hz</small></button>
+          <button type="button" class="tone" data-tone="low">低频<small>100 Hz</small></button>
+          <button type="button" class="tone" data-tone="high">高频<small>8 kHz</small></button>
+          <button type="button" class="tone" data-tone="sweep">扫频<small>20 Hz → 20 kHz</small></button>
+          <button type="button" class="tone" data-tone="noise">白噪音<small>2 秒</small></button>
+          <button type="button" class="tone stop" data-tone="stop">停止<small>静音</small></button>
+        </div>
+
+        <div class="field-row spaced">
+          <label class="volume" for="speaker-volume">
+            <span>音量</span>
+            <input type="range" id="speaker-volume" min="0" max="100" value="35">
+            <output id="speaker-volume-out">35%</output>
+          </label>
+        </div>
+
+        <p class="hint">开始前会先确认你没戴耳机时把音量调低——突然的高频和满音量可能伤耳朵。</p>
+        <p class="error" id="speaker-error" role="alert" hidden></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>所有检测都在本地完成，音频与画面不会被上传。</p>
+  </footer>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
